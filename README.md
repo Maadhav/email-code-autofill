@@ -1,4 +1,4 @@
-# Email Codes
+# Email Code Autofill
 
 A small extension for Brave and other Chromium browsers. It finds one-time codes in your open Gmail tabs and fills them by itself when the sender's domain matches the site. You can also click its icon.
 
@@ -16,8 +16,8 @@ It works alongside your password manager and does not touch passwords or authent
 1. Download the zip from **Releases** and unzip it somewhere it will stay. Brave runs the extension from that folder, so moving or deleting it breaks the extension.
 2. Open `brave://extensions`.
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and choose the `email-codes` folder.
-5. Click the puzzle-piece icon in the toolbar and pin **Email Codes**.
+4. Click **Load unpacked** and choose the `email-code-autofill` folder.
+5. Click the puzzle-piece icon in the toolbar and pin **Email Code Autofill**.
 
 In Chrome, use `chrome://extensions` instead. It should work the same way, but has not been tried.
 
@@ -26,11 +26,11 @@ In Chrome, use `chrome://extensions` instead. It should work the same way, but h
 1. Open Gmail in a Brave tab, showing the Inbox. For several accounts, open one tab each.
 2. In another tab, sign in to a site that emails you a code. Pick something low-risk first.
 3. Wait a few seconds after the email arrives. The code should fill by itself, with a small note in the corner.
-4. If it doesn't, click the **Email Codes** icon or press Option + Shift + O. Check the sender, then click **Fill code**.
+4. If it doesn't, click the **Email Code Autofill** icon or press Option + Shift + O. Check the sender, then click **Fill code**.
 
 ## How automatic filling decides
 
-When a page shows an empty code box, Email Codes looks for a code that has just arrived and compares the sender's main domain with the page's main domain. Sub-domains are ignored, so `mail.acme.com` matches `admin.app.acme.com`.
+When a page shows an empty code box, Email Code Autofill looks for a code that has just arrived and compares the sender's main domain with the page's main domain. Sub-domains are ignored, so `mail.acme.com` matches `admin.app.acme.com`.
 
 - **They match:** it fills the code and says who sent it.
 - **They don't match:** it holds the code and says so. Click the envelope icon to decide yourself.
@@ -45,7 +45,7 @@ To limit it to certain sites, open **Details** in `brave://extensions` and chang
 ## What to expect
 
 - It only sees Gmail accounts that are open in a tab, and only emails from the last 15 minutes.
-- Browsers slow down hidden tabs, so Gmail can show new mail late. While you wait for a code, Email Codes presses Gmail's Refresh button every few seconds. That button is only there when the tab shows the Inbox, not an open email.
+- Browsers slow down hidden tabs, so Gmail can show new mail late. While you wait for a code, Email Code Autofill presses Gmail's Refresh button every few seconds. That button is only there when the tab shows the Inbox, not an open email.
 - If Gmail has category tabs (Primary, Updates), it sees only the one on screen.
 - If the preview cuts the code off, it asks you to open the email.
 - If the code box sits inside another company's frame on the page, it can't fill it. Use **Copy**.

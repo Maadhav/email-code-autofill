@@ -1,0 +1,33 @@
+const match = (email, url) => EmailCodes.senderMatchesSite(email, url);
+check('same site', match('no-reply@acme.com', 'https://acme.com/login'), true);
+check('sub-domains on both sides', match('no-reply@mail.acme.com', 'https://id.acme.com/'), true);
+check('country ending', match('otp@alerts.acme.co.uk', 'https://www.acme.co.uk/'), true);
+check('two companies sharing .com.bh', match('otp@bank.com.bh', 'https://shop.com.bh/'), false);
+check('known sister site', match('account-security-noreply@accountprotection.microsoft.com', 'https://login.microsoftonline.com/x'), true);
+check('look-alike spelling', match('no-reply@paypal.com', 'https://paypa1.com/signin'), false);
+check('real name used as a sub-domain', match('no-reply@paypal.com', 'https://paypal.com.login-check.net/'), false);
+check('same name, other ending', match('no-reply@acme.com', 'https://acme.xyz/'), false);
+check('real name inside a longer one', match('no-reply@acme.com', 'https://notacme.com/'), false);
+check('non-Latin look-alike', match('no-reply@apple.com', 'https://аpple.com/'), false);
+check('not a secure page', match('no-reply@acme.com', 'http://acme.com/login'), false);
+check('public mail address', match('support@icloud.com', 'https://www.icloud.com/'), false);
+check('page anyone can write', match('no-reply@accounts.google.com', 'https://sites.google.com/view/login'), false);
+check('Google itself', match('no-reply@accounts.google.com', 'https://accounts.google.com/signin'), true);
+check('missing details', match('', ''), false);
+
+check('deep sub-domain, same main domain', match('no-reply@acme.io', 'https://admin.sandbox.platform.acme.io/login'), true);
+check('sender on a sub-domain, page on a deep one', match('no-reply@mail.acme.io', 'https://admin.sandbox.platform.acme.io/login'), true);
+check('blog on a shared site', match('no-reply@wordpress.com', 'https://free-gift.wordpress.com/'), false);
+check('the shared site itself', match('no-reply@wordpress.com', 'https://wordpress.com/log-in'), true);
+const money = (url) => EmailCodes.isMoneyPage(url);
+for (const url of ['https://admin.sandbox.acme.com/login?callbackUrl=%2Fpayouts', 'https://acme.com/users/sign_in', 'https://acme.com/sessions/verified-device', 'https://acme.com/checkpoint/challenge', 'https://acme.com/']) check(`not a payment page: ${url}`, money(url), false);
+for (const url of ['https://acme.com/payouts/verify', 'https://acme.com/withdrawals/123/otp', 'https://acme.com/transactions/9/verification', 'https://acme.com/approve?next=/login', 'https://login.acme.com/wallet/confirm', 'https://acme.com/#/transfer/confirm', 'nonsense']) check(`payment page: ${url}`, money(url), true);
+
+const NOW = 1800000000000;
+const item = (code, email, minutes, account = 'me@work.test') => ({ code, email, account, when: minutes === null ? null : NOW - minutes * 60000 });
+const order = (items, url) => EmailCodes.rank(items, url).map((i) => i.code);
+check('site match beats a newer code', order([item('111111', 'a@other.com', 0), item('222222', 'a@acme.com', 3)], 'https://acme.com'), ['222222', '111111']);
+check('newest from the same sender only', order([item('111111', 'a@acme.com', 5), item('222222', 'a@acme.com', 1)], 'https://acme.com'), ['222222']);
+check('same sender in two mailboxes', order([item('111111', 'a@acme.com', 5, 'one@x.test'), item('222222', 'a@acme.com', 1, 'two@x.test')], 'https://acme.com'), ['222222', '111111']);
+check('unknown time goes last', order([item('111111', 'a@one.com', null), item('222222', 'a@two.com', 9)], 'https://acme.com'), ['222222', '111111']);
+check('opened email beats its cut-off preview', order([item(null, 'a@acme.com', 1), item('222222', 'a@acme.com', 1)], 'https://acme.com'), ['222222']);

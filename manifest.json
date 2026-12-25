@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Email Codes",
+  "version": "0.4.0",
+  "description": "Finds one-time codes in your open Gmail tabs and fills them when the sender matches the site. Nothing leaves this Mac.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://mail.google.com/*"],
+  "content_scripts": [{
+    "matches": ["https://*/*"],
+    "exclude_matches": ["https://mail.google.com/*"],
+    "js": ["match.js", "filler.js", "auto.js"],
+    "run_at": "document_idle"
+  }],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Email Codes" },
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+O" } }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+  }
+}

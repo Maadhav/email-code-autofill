@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Email Codes",
-  "version": "0.4.0",
+  "name": "Email Code Autofill",
+  "version": "0.4.1",
   "description": "Finds one-time codes in your open Gmail tabs and fills them when the sender matches the site. Nothing leaves this Mac.",
   "minimum_chrome_version": "116",
   "permissions": ["activeTab", "scripting"],
@@ -13,7 +13,7 @@
     "run_at": "document_idle"
   }],
   "background": { "service_worker": "background.js" },
-  "action": { "default_popup": "popup.html", "default_title": "Email Codes" },
+  "action": { "default_popup": "popup.html", "default_title": "Email Code Autofill" },
   "commands": {
     "_execute_action": { "suggested_key": { "default": "Alt+Shift+O" } }
   },

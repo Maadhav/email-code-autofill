@@ -46,12 +46,12 @@
   function reset() { if (boxSince !== null) { boxSince = null; early = undefined; } }
 
   const SAY = {
-    waiting: 'Email Codes: looking for your code in Gmail…',
-    'no-gmail': 'Email Codes: open Gmail in another tab and I’ll fill the code.',
-    asleep: 'Email Codes: your Gmail tab is asleep. Click it once, then come back here.',
-    held: 'Email Codes: a code arrived, but its sender doesn’t match this site, so I held it. Click the envelope icon to see it.',
-    money: 'Email Codes: this code looks like it approves a payment, so I held it. Click the envelope icon to fill it.',
-    'cut-off': 'Email Codes: Gmail’s preview cuts this code off. Open the email and I’ll fill it.',
+    waiting: 'Email Code Autofill: looking for your code in Gmail…',
+    'no-gmail': 'Email Code Autofill: open Gmail in another tab and I’ll fill the code.',
+    asleep: 'Email Code Autofill: your Gmail tab is asleep. Click it once, then come back here.',
+    held: 'Email Code Autofill: a code arrived, but its sender doesn’t match this site, so I held it. Click the envelope icon to see it.',
+    money: 'Email Code Autofill: this code looks like it approves a payment, so I held it. Click the envelope icon to fill it.',
+    'cut-off': 'Email Code Autofill: Gmail’s preview cuts this code off. Open the email and I’ll fill it.',
   };
 
   async function tick() {
@@ -82,8 +82,8 @@
       if (!now.empty || EmailCodes.isMoneyPage(location.href)) return;
       tried.add(code);
       const { filled } = fillCode({ length: code.replace(/-/g, '').length }, code);
-      say(filled ? `Email Codes: filled the code from ${answer.email}.`
-        : 'Email Codes: this page did not take the code. Click the envelope icon to copy it.', 7000);
+      say(filled ? `Email Code Autofill: filled the code from ${answer.email}.`
+        : 'Email Code Autofill: this page did not take the code. Click the envelope icon to copy it.', 7000);
     } catch {
       if (!chrome.runtime?.id) stop();
     } finally {
